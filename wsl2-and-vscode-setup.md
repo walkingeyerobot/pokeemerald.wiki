@@ -119,7 +119,7 @@ This allows the use of the vscode debugger. Support isn't perfect, but it's stil
 ## 9. Get mGBA
 It's an emulator that has very good debugging support. Get a copy of it for windows. As of the writing of this article, the latest version for windows is 0.8.3.
 ## 10. mGBA wrapper script
-In order to attach to a remote debugger, vscode scans stdout of the remote debug server (which mGBA functions as) for a started message. mGBA doesn't print anything to stdout, so we need to wrap it in a script that does output something. Put this at the root of your workspace in a file called `mgba.sh`.
+In order to attach to a remote debugger, vscode scans stdout of the remote debug server (which mGBA functions as) for a started message. mGBA doesn't print anything to stdout, so we need to wrap it in a script that does output something. Put this at the root of your workspace in a file called `mgba.sh`. Make sure to mark the file as executable after you save it with `chmod +x mgba.sh`. Also do not use notepad to edit this file; you'll get bad newlines, which bash won't understand. Use something like vim from WSL2 or Notepad++ from Windows.
 ```bash
 #!/bin/bash
 
