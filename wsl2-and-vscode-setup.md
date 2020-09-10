@@ -12,12 +12,14 @@ When you're done, make sure you can build specifically with the command `make DI
 ## 3. Install the "Remote - WSL" extension for vscode.
 ## 4. Open your repository folder in vscode
 The folder you should open is named "pokeemerald".
-## 5. Add the .vscode folder
+## 5. Install syntax highlighting extension
+There's a vscode extension for syntax highlighting of .inc scripts you can grab [here](https://www.pokecommunity.com/showthread.php?t=434031).
+## 6. Add the .vscode folder
 This should be an immediate child of the pokeemerald directory. Then create 3 new files inside your new .vscode directory:
 1. `c_cpp_properties.json`
 2. `tasks.json`
 3. `launch.json`
-## 6. c_cpp_properties.json contents
+## 7. c_cpp_properties.json contents
 This file is going to tell vscode how to tell us about errors and warnings. It will also enable intelliSense.
 ```json
 {
@@ -52,7 +54,7 @@ This file is going to tell vscode how to tell us about errors and warnings. It w
     "version": 4
 }
 ```
-## 7. tasks.json contents
+## 8. tasks.json contents
 This is where we define our build task, which lets us build directly from vscode.
 ```json
 {
@@ -78,7 +80,7 @@ This is where we define our build task, which lets us build directly from vscode
     ]
 }
 ```
-## 8. launch.json contents
+## 9. launch.json contents
 This allows the use of the vscode debugger. Support isn't perfect, but it's still quite powerful.
 ```
 {
@@ -116,9 +118,9 @@ This allows the use of the vscode debugger. Support isn't perfect, but it's stil
     ]
 }
 ```
-## 9. Get mGBA
+## 10. Get mGBA
 It's an emulator that has very good debugging support. Get a copy of it for windows. As of the writing of this article, the latest version for windows is 0.8.3.
-## 10. mGBA wrapper script
+## 11. mGBA wrapper script
 In order to attach to a remote debugger, vscode scans stdout of the remote debug server (which mGBA functions as) for a started message. mGBA doesn't print anything to stdout, so we need to wrap it in a script that does output something. Put this at the root of your workspace in a file called `mgba.sh`. Make sure to mark the file as executable after you save it with `chmod +x mgba.sh`. Also do not use notepad to edit this file; you'll get bad newlines, which bash won't understand. Use something like vim from WSL2 or Notepad++ from Windows.
 ```bash
 #!/bin/bash
@@ -133,12 +135,12 @@ In order to attach to a remote debugger, vscode scans stdout of the remote debug
 The `$1` will be the rom file as passed in by vscode. `-g` tells mGBA to immediately start the gdb debug server.
 
 Here you'll have to fill in `/path/to/your/mGBA.exe`. Since this is a windows application, the path will be in the windows filesystem, which is mounted at `/mnt/c`.
-## 11. Define $TODAYSIP
+## 12. Define $TODAYSIP
 Every time WSL2 starts, it gets a new IP address. Since we're debugging over IP, we'll need to know what that address is. Open up `~/.bashrc` in your WSL2 home directory and put this line at the bottom:
 ```bash
 export TODAYSIP=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2}')
 ```
-## 12. Configure Windows Firewall
+## 13. Configure Windows Firewall
 By default, all network traffic between WSL2 and Windows is blocked by Windows Firewall. We need to unblock it. In your Windows filesystem, create a file called `firewall.ps1` and paste the following contents in:
 ```powershell
 $remoteport = wsl -e cat /etc/resolv.conf | grep nameserver | awk '{print $2}'
@@ -169,11 +171,11 @@ Open Task Scheduler (this is built into Windows) and do the following:
 9. Enter "powershell" (without the quotes) as the Program/script.
 10. Enter "-File C:\path\to\your\firewall.ps1" (without the quotes) under Add arguments.
 11. Click OK until all the dialogue boxes are gone.
-## 13. Restart your computer
+## 14. Restart your computer
 This will set up the firewall configuration when you log in again. It will also allow vscode to read the changes we made to `.bashrc`.
-## 14. Done!
+## 15. Done!
 Now in vscode you should be able to debug by simply pressing F5. Try setting a breakpoint.
-## 15. Bonus section: Set up Porymap
+## 16. Bonus section: Set up Porymap
 Almost any hack is going to require the use of Porymap. Unfortunately, we cannot practically run Porymap directly from WSL2 because it is a graphical application, and if you've tried running it from Windows you know it has problems opening up WSL2 paths. It is possible to get it to work, however.
 
 Open Porymap and attempt to select your project. You can navigate to the WSL2 filesystem by manually entering `\\wsl$\Ubuntu\path\to\your\pokeemerald`. This will fail, but that's ok! Close Porymap.
