@@ -3,6 +3,8 @@ I had some issues here where I had to enable virtualization in my bios in order 
 ## 2. Follow [INSTALL.md](https://github.com/pret/pokeemerald/blob/master/INSTALL.md)
 Follow the instructions for Linux, even though you're on Windows. Do everything inside a WSL2 shell.
 
+I had a problem where I had to create a symlink for devkitPro. From `/opt` I ran `sudo ln -s devkitpro/ devkitPro`.
+
 When you're done, make sure you can build specifically with the command `make DINFO=1 modern -j$(nproc)`.
 * `DINFO=1` turns on debugging information
 * `modern` builds with a more modern compiler, enabling more optimizations and language features.
