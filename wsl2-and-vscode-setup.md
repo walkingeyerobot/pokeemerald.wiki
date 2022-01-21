@@ -143,7 +143,7 @@ export TODAYSIP=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2}')
 ## 13. Configure Windows Firewall
 By default, all network traffic between WSL2 and Windows is blocked by Windows Firewall. We need to unblock it. In your Windows filesystem, create a file called `firewall.ps1` and paste the following contents in:
 ```powershell
-$remoteport = wsl -e cat /etc/resolv.conf | grep nameserver | awk '{print $2}'
+$remoteport = wsl -- cat /etc/resolv.conf `| grep nameserver
 $found = $remoteport -match '\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}';
 
 if( $found ){
