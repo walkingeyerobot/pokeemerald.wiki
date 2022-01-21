@@ -180,12 +180,20 @@ Run `sudo apt-get install libtinfo5 libpython2.7`. This will install some librar
 ## 17. Done!
 Now in vscode you should be able to debug by simply pressing F5. Try setting a breakpoint!
 ## 18. Bonus section: Set up Porymap
-Almost any hack is going to require the use of Porymap. Unfortunately, we cannot practically run Porymap directly from WSL2 because it is a graphical application, and if you've tried running it from Windows you know it has problems opening up WSL2 paths. It is possible to get it to work, however.
+Almost any hack is going to require the use of Porymap. We cannot practically run Porymap directly from WSL2 because it is a graphical application. However running it from Windows mostly just works! Reading and writing files is a bit slow, but that's due to the nature of WSL2, so there's nothing we can do about that.
 
-Open Porymap and attempt to select your project. You can navigate to the WSL2 filesystem by manually entering `\\wsl$\Ubuntu\path\to\your\pokeemerald`. This will fail, but that's ok! Close Porymap.
+Open Porymap and select your project. You can navigate to the WSL2 filesystem by manually entering `\\wsl$\Ubuntu\path\to\your\pokeemerald`.
 
-Open Porymap's config file. This is located at `C:\Users\YourUserName\AppData\Roaming\pret\porymap\porymap.cfg`. Find the line that starts with `recent_project=`. Replace it with `recent_project=\\wsl$\Ubuntu\path\to\your\pokeemerald`. Save it, and restart Porymap. Everything works now!
+The next step is to get the "Open Map Scripts" button to work. We could simply set VSCode as our default editor, but this would always open the file from the `\\wsl$\Ubuntu` path, which is slow and won't ever open in our existing VSCode window.
 
-Porymap uses QT to handle cross-platform tasks like dealing with the filesystem. QT cannot handle WSL2 paths. The bug against QT is [here](https://bugreports.qt.io/browse/QTBUG-86277). I do not expect them to ever fix this.
+First, create a new file somewhere in your wsl2 filesystem named `wslcode.sh` and put the following in it:
+```bash
+#!/bin/bash
 
-However, the "Open Map Scripts" button still won't work. I've fixed this myself by hacking Porymap itself. If you can get Porymap building yourself on Windows, you can do something similar to what I did here: https://github.com/walkingeyerobot/porymap/commit/46f690e6c6dddc4a4f8c8d6fae6bf50907ef5ac1. After I managed to get Porymap building from inside Qt Creator, I had trouble getting the .exe file it produced to run on its own. I ended up adding a Windows environment variable `QTDIR=C:\Qt\5.15.0\msvc2019_64`. This made it run fine. I might have also needed to add something to my `PATH` but I don't remember. If you attempt this and figure it out, let me know! Good luck!
+echo $@ | sed 's/\\/\//g' | sed 's/\/\/wsl\$\/Ubuntu//' | xargs code
+```
+Make sure to `chmod +x wslcode.sh` so it's executable.
+
+This script will rewrite paths from the Windows version to the Linux version, allowing VSCode to read them via the WSL2 extension.
+
+Now in Porymap, go to Options -> Edit Preferences. For "Open Directory Command", set the value to `wsl /path/to/your/wslcode.sh %D`. For "Goto Line Command", set the value to `wsl /path/to/your/wslcode.sh -r --goto %F:%L`. Then click OK and you're done!
