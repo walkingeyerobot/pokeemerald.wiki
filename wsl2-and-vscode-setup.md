@@ -140,7 +140,9 @@ Every time WSL2 starts, it gets a new IP address. Since we're debugging over IP,
 ```bash
 export TODAYSIP=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2}')
 ```
-## 13. Configure Windows Firewall
+## 13. Allow PowerShell Scripts
+By default, windows does not allow PowerShell scripts to be run. They're quite powerful, and a malicious one can be dangerous and cause serious harm to your system. However, they're also quite useful, and we need to be able to run them to automate the firewall rules. Open your start menu and type "powershell" without the quotes. Don't hit enter; instead, right click on the Windows PowerShell icon and select "Run as administrator". You should have a blue and white terminal open up. Inside that terminal, type `Set-ExecutionPolicy RemoteSigned` and hit enter. You're all set here now and can close the window.
+## 14. Configure Windows Firewall
 By default, all network traffic between WSL2 and Windows is blocked by Windows Firewall. We need to unblock it. In your Windows filesystem, create a file called `firewall.ps1` and paste the following contents in:
 ```powershell
 $remoteport = wsl -- cat /etc/resolv.conf `| grep nameserver
@@ -171,11 +173,13 @@ Open Task Scheduler (this is built into Windows) and do the following:
 9. Enter "powershell" (without the quotes) as the Program/script.
 10. Enter "-File C:\path\to\your\firewall.ps1" (without the quotes) under Add arguments.
 11. Click OK until all the dialogue boxes are gone.
-## 14. Restart your computer
+## 15. Restart your computer
 This will set up the firewall configuration when you log in again. It will also allow vscode to read the changes we made to `.bashrc`.
-## 15. Done!
-Now in vscode you should be able to debug by simply pressing F5. Try setting a breakpoint.
-## 16. Bonus section: Set up Porymap
+## 16. Install some additional debugging prerequisites.
+Run `sudo apt-get install libtinfo5 libpython2.7`. This will install some libraries necessary for debugging. If apt reports that these are already installed then you're all set.
+## 17. Done!
+Now in vscode you should be able to debug by simply pressing F5. Try setting a breakpoint!
+## 18. Bonus section: Set up Porymap
 Almost any hack is going to require the use of Porymap. Unfortunately, we cannot practically run Porymap directly from WSL2 because it is a graphical application, and if you've tried running it from Windows you know it has problems opening up WSL2 paths. It is possible to get it to work, however.
 
 Open Porymap and attempt to select your project. You can navigate to the WSL2 filesystem by manually entering `\\wsl$\Ubuntu\path\to\your\pokeemerald`. This will fail, but that's ok! Close Porymap.
