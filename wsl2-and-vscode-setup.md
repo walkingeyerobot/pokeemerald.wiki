@@ -48,7 +48,8 @@ This file is going to tell vscode how to tell us about errors and warnings. It w
                 "limitSymbolsToIncludedHeaders": true,
                 "databaseFilename": ""
             },        
-            "cStandard": "c99"
+            "cStandard": "c99",
+            "compilerPath": "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc"
         }
     ],
     "version": 4
